@@ -14,14 +14,7 @@ Every coding plan has a wall: a 5-hour window, a weekly cap, a quota. You hit it
 
 ```mermaid
 flowchart LR
-  CC[Claude Code] -->|"hits 100%"| AG[Antigravity]
-  AG -->|"hits 100%"| GB[Grok Bot]
-  GB -->|"hits 100%"| CX[Codex]
-  B[(RELAY.md)]
-  CC -.-> B
-  AG -.-> B
-  GB -.-> B
-  CX -.-> B
+  CC["Claude Code"] -->|"hits 100%"| AG["Antigravity"] -->|"hits 100%"| GB["Grok Bot"] -->|"hits 100%"| CX["Codex"]
 ```
 
 ## Three files
@@ -63,7 +56,7 @@ It reads `RELAY.md`, checks `git status` and `git diff` against it, finishes any
 **Grok Bot** works on your files through your computer (desktop app, Settings > Computer > Your computer), so hand it the folder:
 
 ```text
-take the baton: read RELAY.md in my project folder on my computer, continue the task & rewrite RELAY.md after every step
+take the baton from RELAY.md in my project folder on my computer & rewrite it after every step
 ```
 
 ## The runners
@@ -82,7 +75,7 @@ Claude Code is the one runner that fires an event at the limit (hook `StopFailur
 ```text
 RUNNERS: Claude Code > Antigravity > Grok Bot > Codex
 GOAL: Stripe checkout for the shop
-DONE: 1 products API (npm test: 6 pass) · 2 cart · 3 checkout session · 4 webhook (stripe trigger: 200)
+DONE: 1 products API (npm test: 6 pass) · 2 cart · 3 checkout · 4 webhook (stripe: 200)
 NOW: 5 order emails: template done, send hook next
 NEXT: 6 tests · 7 deploy
 FILES: api/webhook.ts · emails/order.tsx
